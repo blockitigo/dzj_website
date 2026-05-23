@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>天气晴雨 | 电子书阅读器</title>
+    <link rel="stylesheet" href="styles.css?v=20260519-cn-input" />
+  </head>
+  <body>
+    <div class="rain-layer" aria-hidden="true"></div>
+
+    <aside class="library" id="library">
+      <div class="cover-card">
+        <img src="assets/hero-rain-classroom.png" alt="天气晴雨原创封面图" />
+        <div class="cover-shade"></div>
+        <div class="cover-copy">
+          <p>长篇青春校园轻喜剧</p>
+          <h1>天气晴雨</h1>
+        </div>
+      </div>
+
+      <div class="book-meta">
+        <span id="chapterCount">6 章</span>
+        <span id="readingTime">约 0 分钟</span>
+      </div>
+
+      <nav class="chapter-list" id="chapterList" aria-label="章节目录"></nav>
+    </aside>
+
+    <main class="reader-shell">
+      <header class="reader-toolbar">
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="打开目录">☰</button>
+        <div class="toolbar-title">
+          <span>正在阅读</span>
+          <strong id="currentTitle">天气晴雨</strong>
+        </div>
+        <div class="toolbar-actions">
+          <button class="user-pill" id="userButton" type="button">dzj</button>
+          <button class="icon-button" id="prevChapter" type="button" aria-label="上一章">‹</button>
+          <button class="icon-button" id="nextChapter" type="button" aria-label="下一章">›</button>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="切换明暗主题">◐</button>
+        </div>
+      </header>
+
+      <section class="hero-panel" aria-label="书籍封面">
+        <img src="assets/hero-rain-classroom.png" alt="" />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p>DZJ的原创小说</p>
+          <h2>天气晴雨</h2>
+          <span>在雨声、考卷、晚风和少年心事里，慢慢翻开那一年。</span>
+        </div>
+      </section>
+
+      <section class="control-strip" aria-label="阅读设置">
+        <label class="search-box">
+          <span>搜索</span>
+          <input id="searchInput" type="search" lang="zh-CN" inputmode="text" placeholder="人物、句子、回忆..." autocomplete="off" />
+        </label>
+        <label>
+          <span>字号</span>
+          <input id="fontSize" type="range" min="17" max="24" value="19" />
+        </label>
+        <label>
+          <span>栏宽</span>
+          <input id="lineWidth" type="range" min="620" max="920" value="760" />
+        </label>
+      </section>
+
+      <section class="search-results" id="searchResults" aria-live="polite"></section>
+
+      <article class="reader-page" id="readerPage">
+        <div class="chapter-kicker" id="chapterKicker">Chapter 01</div>
+        <h2 id="chapterTitle"></h2>
+        <div class="chapter-stats" id="chapterStats"></div>
+        <div class="editor-actions" id="editorActions" hidden>
+          <button id="editChapter" type="button">编辑本章</button>
+          <button id="addChapter" type="button">新建章节</button>
+          <button id="deleteChapter" class="danger-button" type="button">删除本章</button>
+        </div>
+        <div class="chapter-body" id="chapterBody"></div>
+      </article>
+
+      <footer class="reader-footer">
+        <button id="footerPrev" type="button">上一章</button>
+        <div>
+          <strong id="footerTitle"></strong>
+          <span id="footerHint">进度会自动保存</span>
+        </div>
+        <button id="footerNext" type="button">下一章</button>
+      </footer>
+    </main>
+
+    <div class="selection-pop" id="selectionPop">
+      <button id="annotateSelection" type="button">批注</button>
+    </div>
+
+    <dialog class="note-dialog" id="noteDialog">
+      <form method="dialog">
+        <h3 id="noteDialogTitle">添加批注</h3>
+        <blockquote id="selectedQuote"></blockquote>
+        <label>
+          <span>批注内容</span>
+          <textarea id="noteText" rows="5" lang="zh-CN" inputmode="text" placeholder="写下你的想法..."></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button value="cancel" type="submit">取消</button>
+          <button id="saveNote" value="default" type="button">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="note-dialog chapter-editor" id="chapterEditorDialog">
+      <form method="dialog">
+        <h3 id="chapterEditorTitle">编辑章节</h3>
+        <label>
+          <span>章节标题</span>
+          <input id="chapterTitleInput" type="text" maxlength="120" lang="zh-CN" inputmode="text" placeholder="章节标题" />
+        </label>
+        <label>
+          <span>正文</span>
+          <textarea id="chapterTextInput" rows="16" lang="zh-CN" inputmode="text" placeholder="每段之间空一行"></textarea>
+        </label>
+        <p class="dialog-hint" id="chapterEditorHint">正文会按空行分段保存。保存后所有读者都会看到新内容。</p>
+        <div class="dialog-actions">
+          <button value="cancel" type="submit">取消</button>
+          <button id="saveChapter" value="default" type="button">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="note-dialog" id="loginDialog">
+      <form method="dialog">
+        <h3>切换用户</h3>
+        <label>
+          <span>用户</span>
+          <select id="loginUser">
+            <option value="visitor">访客</option>
+            <option value="dzj">dzj（邀请链接）</option>
+            <option value="wzl">wzl</option>
+          </select>
+        </label>
+        <label id="loginNameWrap">
+          <span>昵称</span>
+          <input id="loginName" type="text" maxlength="24" lang="zh-CN" inputmode="text" placeholder="输入你的名字" />
+        </label>
+        <label id="loginPasswordWrap">
+          <span id="loginPasswordLabel">口令</span>
+          <input id="loginPassword" type="password" maxlength="80" placeholder="可选口令" />
+        </label>
+        <p class="dialog-hint" id="loginHint">访客输入昵称即可批注和回复。</p>
+        <div class="dialog-actions">
+          <button value="cancel" type="submit">取消</button>
+          <button id="loginSubmit" value="default" type="button">登录</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="progress-track" aria-hidden="true">
+      <span id="progressBar"></span>
+    </div>
+
+    <script src="book-data.js"></script>
+    <script src="app.js?v=20260519-cn-input"></script>
+  </body>
+</html>

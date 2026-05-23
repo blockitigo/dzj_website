@@ -1,0 +1,10 @@
+data/annotations.json
+data/*.bak*
+cloudflare-tunnel-config.json
+patch-cloudflare-tunnel.py
+fix-cloudflared*.sh
+*.pem
+*.key
+*.log
+node_modules/
+.env
